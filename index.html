@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ناد البناء — نموذج الموقع والمتجر</title>
+<meta name="claude:search" content="Clickable prototype of an Arabic RTL website and online store for a building sanitary-ware supplier. Visitors browse categories of faucets, basins, toilets, showers and heaters, open product pages, add items to a working cart, go through a mock checkout, and view a portfolio of completed projects. Deep green and gold brand look with drawn product illustrations and an English toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--g:#0B3D20;--g2:#145a31;--gold:#C08A2E;--gl:#d9a54a;--goldt:light-dark(#86590f,#e0b25e);
+--bg:light-dark(#fcfbf9,#0f1412);--sf:light-dark(#f4f2ee,#161c19);--card:light-dark(#ffffff,#131916);
+--ink:light-dark(#1d2421,#e8ebe9);--mut:light-dark(#69716c,#9ea7a2);--line:light-dark(#e8e5df,#262e2a);
+--tile:light-dark(#f3f1ed,#1a201d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gl);outline-offset:2px}
+h1,h2,h3{line-height:1.15;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+/* top bar */
+.ann{background:var(--bg);color:var(--mut);font-size:13.5px;border-bottom:1px solid var(--line)}
+.ann .w{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:40px;flex-wrap:wrap}
+.ann b{color:var(--ink);font-weight:500}
+.lang{background:none;border:1px solid var(--line);border-radius:20px;color:var(--ink);padding:2px 14px;min-height:30px;font-size:13px}
+.proto{background:var(--sf);color:var(--mut);text-align:center;font-size:13px;padding:5px 12px}
+/* header */
+header.hd{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;gap:22px;height:78px}
+.logo img{height:52px;width:auto;display:block}
+.logo .dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lt{display:none}:root:not([data-theme=light]) .logo .dk{display:block}}
+:root[data-theme=dark] .logo .lt{display:none}:root[data-theme=dark] .logo .dk{display:block}
+nav.mn{display:flex;gap:4px;flex:1}
+nav.mn a{padding:10px 14px;border-radius:10px;font-weight:500;font-size:15px;color:var(--mut)}
+nav.mn a:hover{color:var(--ink);background:var(--sf)}
+nav.mn a.on{color:var(--ink);background:var(--sf)}
+.srch{display:flex;align-items:center;background:var(--sf);border-radius:12px;padding:0 12px;gap:8px;width:260px;height:44px}
+.srch input{border:0;background:none;outline:0;flex:1;font-size:15px}
+.ib{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.ib .c{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--gold);color:#1d1406;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
+.menu{display:none}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1020px){.srch{display:none}}
+@media(max-width:820px){nav.mn{display:none;position:absolute;top:78px;inset-inline:0;background:var(--bg);flex-direction:column;padding:12px 20px 20px;border-bottom:1px solid var(--line)}nav.mn.open{display:flex}.menu{display:grid}.hd .w{justify-content:space-between}.logo img{height:44px}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;border:0;font-weight:600;font-size:15.5px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.bg{background:var(--g);color:#fff}
+:root[data-theme=dark] .bg{background:#c9b07a;color:#141a17}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bg{background:#c9b07a;color:#141a17}}
+.bo{background:var(--g);color:#fff}
+.bl{background:transparent;border:1.5px solid currentColor}
+.sm{min-height:40px;padding:0 16px;font-size:14px}
+/* hero */
+.hero{background:var(--sf);color:var(--ink);position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;min-height:560px;padding-block:48px}
+.hero h1{font-size:clamp(32px,4.2vw,50px);font-weight:500;line-height:1.12}
+.hero p{font-size:18px;color:var(--mut);max-width:520px;margin:20px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .bl{color:var(--ink);border-color:var(--line);background:var(--card)}
+.hero .art{border-radius:26px;overflow:hidden;aspect-ratio:5/4}.hero .art img,.abim img{width:100%;height:100%;object-fit:cover;display:block}.abim{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--goldt);padding:6px 14px;border-radius:30px;font-size:14px;margin-bottom:18px}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr;min-height:0}.hero .art{order:-1;max-width:520px}}
+.stats{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.stats .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:26px}
+.stats b{display:block;font-size:32px;color:var(--ink);font-weight:400;line-height:1.1}
+.stats span{font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.stats .note{color:var(--mut);grid-column:1/-1;margin:0}
+@media(max-width:640px){.stats .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* sections */
+section.s{padding:72px 0}
+section.alt{background:var(--sf)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-size:clamp(26px,3vw,36px);font-weight:500}
+.sh p{margin:8px 0 0;color:var(--mut)}
+.more{color:var(--goldt);font-weight:600;display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}@media(min-width:1100px){.cats{grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}}@media(max-width:600px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat b{font-size:13.5px}}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 8px 12px;text-align:center;transition:.2s}
+.cat:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cat img,.cat .phd{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block;border-radius:12px;margin:0 auto 10px}
+.cat b{font-weight:500;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc .bd{padding:10px 12px 12px}.pc h3{font-size:14.5px}.pc .ft{flex-direction:column;align-items:stretch}.pr b{font-size:16.5px}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.pc:hover{box-shadow:0 14px 34px -18px #0b3d2066;border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.pc .im{background:var(--tile);aspect-ratio:1/1;position:relative;display:block}
+.pc .im img,.gal .main img,.thumbs img,.ci .im img,.pj .im img{width:100%;height:100%;object-fit:cover;display:block}
+.phd{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,var(--tile),var(--sf));color:var(--mut);font-size:13px;text-align:center;padding:8px}
+.badge{position:absolute;z-index:1;top:12px;inset-inline-start:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:12.5px;padding:3px 10px;border-radius:20px}
+.badge.o{background:#f5ecda;color:#6f4c12;border-color:#ead9b6}
+.pc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .ct{font-size:13px;color:var(--mut)}
+.pc h3{font-size:16px;font-weight:500;line-height:1.4}
+.pr{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pr b{font-size:19px;font-weight:600}
+.pr s{color:var(--mut);font-size:14px}
+.pr small{font-size:13px;color:var(--mut)}
+.pc .ft{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:8px}
+.stars{color:var(--goldt);font-size:13.5px;letter-spacing:1px}
+.add{min-height:44px;border-radius:11px;border:0;background:var(--g);color:#fff;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px}
+:root[data-theme=dark] .add{background:#c9b07a;color:#141a17}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:#c9b07a;color:#141a17}}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat .ic{flex:none;width:54px;height:54px;border-radius:16px;background:var(--sf);color:var(--g);display:grid;place-items:center}
+.feat .ic svg{width:26px;height:26px}
+.feat b{display:block;font-weight:600;margin-bottom:2px}
+.feat span{color:var(--mut);font-size:14.5px}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.feats{grid-template-columns:1fr}}
+/* projects */
+.pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.pj{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:block;transition:.2s}
+.pj:hover{transform:translateY(-3px)}
+.pj .im{aspect-ratio:16/10;position:relative}
+.pj .im svg{width:100%;height:100%;display:block}
+.pj .bd{padding:16px 18px 18px}
+.pj h3{font-size:18px;font-weight:600}
+.pj .mt{display:flex;gap:14px;color:var(--mut);font-size:14px;margin-top:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:30px;border:1px solid var(--line);background:var(--card);font-size:14.5px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+/* b2b band */
+.band{background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;position:relative;overflow:hidden}
+.band h2{font-size:clamp(26px,3vw,36px);font-weight:600}
+.band p{color:var(--mut);margin:12px 0 0}
+.band ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.band li{display:flex;gap:10px;align-items:center}
+.band li svg{color:var(--goldt);flex:none}
+@media(max-width:800px){.band{grid-template-columns:1fr;padding:28px}}
+.brands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.brand{height:76px;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mut);font-size:13.5px;background:var(--card)}
+@media(max-width:700px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* page head */
+.ph{background:var(--sf);border-bottom:1px solid var(--line)}
+.ph .w{padding-block:34px}
+.ph h1{font-size:clamp(30px,3.6vw,44px);font-weight:600}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap}
+.crumb a:hover{color:var(--ink)}
+/* shop */
+.shop{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding-block:34px 70px}
+.side{display:flex;flex-direction:column;gap:22px;position:sticky;top:100px;align-self:start}
+.fg h4{margin:0 0 10px;font-size:15px;font-weight:600}
+.fg label{display:flex;align-items:center;gap:10px;min-height:38px;font-size:15px;cursor:pointer}
+.fg input[type=checkbox],.fg input[type=radio]{width:19px;height:19px;accent-color:var(--g)}
+.fg input[type=range]{width:100%;accent-color:var(--gold)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+select{min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:0 12px;font-size:15px}
+.ftog{display:none}
+@media(max-width:860px){.shop{grid-template-columns:1fr}.side{position:static;display:none;background:var(--sf);padding:18px;border-radius:16px}.side.open{display:flex}.ftog{display:inline-flex}}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0}
+.sw button.on{border-color:var(--gold);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+/* product */
+.pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;padding-block:34px 60px}
+.gal .main{background:var(--tile);border-radius:22px;aspect-ratio:1/1;overflow:hidden}
+.gal .main svg{width:100%;height:100%;display:block}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs button{background:var(--tile);border:2px solid transparent;border-radius:14px;aspect-ratio:1/1;padding:0;overflow:hidden}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs svg{width:100%;height:100%;display:block}
+.pd h1{font-size:clamp(26px,3vw,36px);font-weight:600;margin:6px 0 10px}
+.pd .pr b{font-size:30px}
+.vat{font-size:13.5px;color:var(--mut)}
+.inst{background:var(--sf);border-radius:14px;padding:12px 16px;font-size:14.5px;margin:16px 0}
+.opt{margin:22px 0}
+.opt h4{margin:0 0 10px;font-size:15px;font-weight:500}
+.opt h4 span{color:var(--mut)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;height:48px}
+.qty button{width:44px;height:46px;border:0;background:none;font-size:20px}
+.qty span{min-width:34px;text-align:center;font-weight:600}
+.buy{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.buy .btn{flex:1;min-width:180px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.perks div{border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13.5px;display:flex;gap:8px;align-items:center}
+.perks svg{color:var(--goldt);flex:none}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px 14px;border-bottom:1px solid var(--line);text-align:start;font-size:15px}
+th{color:var(--mut);font-weight:400;width:40%}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;font-weight:500;color:var(--mut);min-height:48px}
+.tabs button.on{color:var(--ink);border-color:var(--gold)}
+@media(max-width:860px){.pd{grid-template-columns:1fr;gap:24px}.perks{grid-template-columns:1fr}}
+/* cart */
+.cartw{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:30px;padding-block:34px 70px;align-items:start}
+.ci{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci .im{background:var(--tile);border-radius:14px;aspect-ratio:1/1;overflow:hidden}
+.ci .im svg{width:100%;height:100%;display:block}
+.ci h3{font-size:16px;font-weight:500}
+.ci .r{display:flex;flex-direction:column;align-items:end;gap:8px}
+.rm{background:none;border:0;color:var(--mut);font-size:14px;min-height:36px;text-decoration:underline}
+.sum{background:var(--sf);border-radius:20px;padding:24px;position:sticky;top:100px}
+.sum h3{font-size:20px;font-weight:600;margin-bottom:12px}
+.sum .ln{display:flex;justify-content:space-between;padding:8px 0;font-size:15px}
+.sum .tot{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:19px;font-weight:600}
+.coupon{display:flex;gap:8px;margin:14px 0}
+.coupon input{flex:1}
+input.tx,textarea.tx,select.tx{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font-size:16px}
+textarea.tx{min-height:120px;resize:vertical}
+.empty{text-align:center;padding:70px 20px}
+.empty svg{width:120px;height:120px;color:var(--goldt)}
+@media(max-width:900px){.cartw{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:520px){.ci{grid-template-columns:76px minmax(0,1fr)}.ci .r{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
+/* forms */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:500}
+@media(max-width:600px){.form{grid-template-columns:1fr}}
+.steps{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.steps span{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14.5px}
+.steps span i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:14px}
+.steps span.on{color:var(--ink);font-weight:500}.steps span.on i{background:var(--g);border-color:var(--g);color:#fff}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pay label{border:1.5px solid var(--line);border-radius:14px;padding:14px;flex-direction:row;align-items:center;gap:10px;cursor:pointer;min-height:58px}
+.pay label:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.pay input{accent-color:var(--g);width:18px;height:18px}
+@media(max-width:600px){.pay{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+/* about/contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.val{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.val .ic{width:50px;height:50px;border-radius:14px;background:var(--sf);color:var(--g);display:grid;place-items:center;margin-bottom:14px}
+.val b{font-size:18px;font-weight:600;display:block;margin-bottom:6px}
+.val p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:800px){.vals{grid-template-columns:1fr}}
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl b{color:var(--goldt);font-size:20px;font-weight:600}
+.cinfo{display:grid;gap:14px}
+.cinfo div{display:flex;gap:14px;align-items:center;background:var(--sf);border-radius:16px;padding:16px}
+.cinfo .ic{width:46px;height:46px;border-radius:12px;background:var(--card);color:var(--g);display:grid;place-items:center;flex:none}
+.cinfo small{display:block;color:var(--mut);font-size:13px}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-top:20px}
+.map svg{width:100%;height:auto;display:block}
+.ok{background:color-mix(in srgb,var(--g) 12%,var(--card));border:1px solid var(--g);border-radius:14px;padding:14px 16px;margin-top:14px;display:none}
+.ok.on{display:block}
+/* footer */
+footer{background:#151d19;color:#c9d0cc;padding:60px 0 24px;margin-top:0}
+footer .w>.cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+footer img{height:70px;width:auto}
+footer h4{color:#fff;margin:0 0 14px;font-size:16px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer li a{display:inline-block;padding:4px 0;color:#cddbd1}
+footer li a:hover{color:var(--gl)}
+footer .cp{border-top:1px solid #ffffff1a;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:#9db3a4}
+.nl{display:flex;gap:8px;margin-top:14px}
+.nl input{flex:1;min-height:46px;border-radius:12px;border:1px solid #ffffff2a;background:#ffffff0d;color:#fff;padding:0 14px;font-size:15px}
+@media(max-width:860px){footer .w>.cols{grid-template-columns:1fr 1fr}footer .w>.cols>div:first-child{grid-column:1/-1}}
+.wa{position:fixed;bottom:20px;inset-inline-end:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px #0008}
+.wa svg{width:30px;height:30px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:#1d2421;color:#fff;padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;z-index:40;display:flex;gap:12px;align-items:center;font-size:15px;box-shadow:0 14px 30px -10px #0009}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast a{color:var(--gl);font-weight:600;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="proto" id="protoNote">نموذج أولي للعرض على العميل — المنتجات والأسعار والمشاريع والأرقام توضيحية فقط</div>
+<div class="ann"><div class="w"><span id="annTx"></span><button class="lang" id="langBtn" type="button">English</button></div></div>
+<header class="hd"><div class="w">
+<a class="logo" href="#home" aria-label="ناد البناء"><img class="lt" src="logo.webp" alt="شركة ناد البناء"><img class="dk" src="logo-dark.webp" alt="شركة ناد البناء"></a>
+<nav class="mn" id="nav"></nav>
+<label class="srch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" aria-label="بحث"></label>
+<div style="display:flex;gap:10px">
+<a class="ib" href="#cart" aria-label="السلة"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="c" id="cc">0</span></a>
+<button class="ib menu" id="menuBtn" type="button" aria-label="القائمة"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div></header>
+<main id="app"></main>
+<footer><div class="w">
+<div class="cols" id="fcols"></div>
+<div class="cp"><span id="fcp"></span><span id="fvat"></span></div>
+</div></footer>
+<a class="wa" href="#contact" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3Z"/></svg></a>
+<div id="toast" role="status"></div>
+<script>
+{
+/* ---------- text ---------- */
+const L={ar:{
+home:'الرئيسية',shop:'المتجر',projects:'مشاريعنا',about:'من نحن',contact:'تواصل معنا',
+ann:'توصيل لجميع مناطق المملكة · <b>تقسيط بدون فوائد</b> عبر تابي وتمارا',
+proto:'نموذج أولي للعرض على العميل — المنتجات والأسعار والمشاريع والأرقام توضيحية فقط',
+search:'ابحث عن خلاط، مغسلة، سخان…',
+heroTag:'موردكم للأدوات الصحية ومواد البناء',
+heroH:'كل ما يحتاجه حمّامك ومشروعك، من مورد واحد تثق به',
+heroP:'خلاطات، مغاسل، كراسي حمام، سخانات ولوازم سباكة من علامات موثوقة، بأسعار الجملة للمقاولين وتوصيل سريع حتى موقع العمل.',
+shopNow:'تسوّق الآن',seePj:'شاهد مشاريعنا',
+st:[['٢٠+','سنة خبرة في السوق'],['٣٥٠+','مشروع تم توريده'],['٢٬٠٠٠+','منتج متوفر'],['٣','معارض ومستودعات']],
+stNote:'الأرقام توضيحية، يؤكدها العميل.',
+catsH:'تسوّق حسب القسم',catsP:'اختر القسم وابدأ التصفح',all:'عرض الكل',
+featH:'الأكثر طلباً',featP:'منتجات يختارها عملاؤنا ومقاولونا باستمرار',
+whyH:'لماذا ناد البناء؟',
+f:[['ضمان حقيقي','ضمان يصل إلى ١٠ سنوات على منتجات مختارة'],['تركيب معتمد','فنيون معتمدون للتركيب عند الطلب'],['توصيل للموقع','توصيل سريع حتى موقع المشروع'],['تقسيط مرن','قسّمها على ٤ دفعات عبر تابي وتمارا']],
+pjH:'مشاريع نفخر بها',pjP:'نماذج من المشاريع التي ورّدنا لها الأدوات الصحية',
+b2bH:'مقاول أو صاحب مشروع؟',b2bP:'أرسل لنا جدول الكميات واحصل على عرض سعر خاص خلال ٢٤ ساعة، مع مهندس مبيعات يتابع مشروعك من التوريد حتى التسليم.',
+b2bL:['أسعار جملة وخصومات كميات','جدولة التوريد على مراحل المشروع','عينات ومعاينة في المعرض'],quote:'اطلب عرض سعر',
+brH:'علامات نتعامل معها',brP:'مكان شعارات الماركات التي توفرها الشركة',brand:'شعار ماركة',
+add:'أضف للسلة',added:'تمت الإضافة إلى السلة',viewCart:'عرض السلة',sar:'ر.س',vatInc:'شامل الضريبة',
+filters:'التصفية',cat:'القسم',finish:'اللون / التشطيب',price:'السعر حتى',sort:'ترتيب',
+so:[['pop','الأكثر شيوعاً'],['low','السعر: من الأقل'],['high','السعر: من الأعلى'],['new','الأحدث']],
+anyF:'الكل',results:'منتج',allProducts:'جميع المنتجات',
+fin:{chrome:'كروم',gold:'ذهبي مطفي',black:'أسود مطفي',white:'أبيض'},
+qty:'الكمية',buyNow:'اشترِ الآن',instP:'أو ٤ دفعات بقيمة',instS:'بدون فوائد مع تابي أو تمارا',
+pk:['توصيل خلال ٢–٥ أيام','ضمان الوكيل','إرجاع خلال ١٤ يوماً'],
+desc:'الوصف',specs:'المواصفات',ship:'الشحن والإرجاع',
+descTx:'تصميم عصري بخطوط نظيفة، مصنوع من مواد عالية الجودة تتحمل الاستخدام اليومي ومياه المنطقة. مناسب للمنازل والفنادق والمشاريع التجارية. (وصف توضيحي)',
+shipTx:'توصيل لجميع المدن خلال ٢–٥ أيام عمل، مجاني للطلبات فوق ٥٠٠ ر.س. يمكن إرجاع المنتج غير المستخدم بتغليفه الأصلي خلال ١٤ يوماً. (سياسة توضيحية)',
+sp:[['الماركة','ماركة توضيحية'],['بلد المنشأ','—'],['المادة','نحاس / سيراميك'],['الضمان','٥ سنوات'],['رقم الموديل','NAD-']],
+rel:'منتجات مشابهة',sku:'رمز المنتج',inStock:'متوفر في المخزون',
+cartH:'سلة التسوق',empty:'سلتك فارغة حالياً',emptyP:'تصفح المتجر وأضف ما تحتاجه',rm:'حذف',
+summary:'ملخص الطلب',sub:'المجموع الفرعي',shipL:'الشحن',free:'مجاني',vat:'منها ضريبة القيمة المضافة ١٥٪',total:'الإجمالي',
+coupon:'كود الخصم',apply:'تطبيق',checkout:'إتمام الطلب',contShop:'متابعة التسوق',
+coH:'إتمام الطلب',s1:'بيانات التوصيل',s2:'الدفع',s3:'التأكيد',
+fn:'الاسم الكامل',ph:'رقم الجوال',city:'المدينة',addr:'العنوان / الحي',notes:'ملاحظات للطلب (اختياري)',
+payH:'طريقة الدفع',pays:['مدى','فيزا / ماستركارد','Apple Pay','تابي','تمارا','الدفع عند الاستلام'],
+place:'تأكيد الطلب',protoPay:'نموذج للعرض فقط، لن يتم أي دفع.',
+doneH:'شكراً لك، تم استلام طلبك',doneP:'رقم الطلب',doneP2:'سنتواصل معك لتأكيد موعد التوصيل.',backHome:'العودة للرئيسية',
+pjAll:'الكل',pjT:{res:'سكني',com:'تجاري',hos:'فنادق وضيافة',pub:'حكومي وصحي'},
+pjNote:'المشاريع المعروضة توضيحية، تُستبدل بمشاريع الشركة وصورها الحقيقية.',
+client:'العميل',year:'السنة',scope:'نطاق التوريد',loc:'الموقع',units:'حجم المشروع',gallery:'صور المشروع',photo:'صورة من المشروع',usedP:'منتجات استُخدمت في المشروع',
+aboutH:'من نحن',aboutLead:'شركة ناد البناء متخصصة في توريد الأدوات الصحية ومواد البناء للأفراد والمقاولين والمشاريع الكبرى.',
+aboutTx:'بدأت الشركة بهدف واضح: أن يجد العميل كل ما يحتاجه لحمّامه أو مشروعه في مكان واحد، بجودة موثوقة وسعر عادل وخدمة تستمر بعد البيع. اليوم نخدم أصحاب المنازل والمقاولين والمطورين بفريق مبيعات وفنيين ومستودعات جاهزة. (نص توضيحي يُستبدل بقصة الشركة)',
+vals:[['الجودة أولاً','نختار منتجات بمواصفات معتمدة وضمان واضح.'],['سعر عادل','أسعار جملة حقيقية وخصومات للكميات والمشاريع.'],['خدمة مستمرة','دعم فني وقطع غيار وصيانة بعد البيع.']],
+tlH:'مسيرتنا',tl:[['٢٠٠٥','تأسيس أول معرض'],['٢٠١٢','افتتاح المستودع الرئيسي وبدء توريد المشاريع'],['٢٠١٩','الفرع الثاني وفريق المشاريع'],['٢٠٢٧','إطلاق المتجر الإلكتروني']],tlNote:'تواريخ توضيحية.',
+cH:'تواصل معنا',cP:'فريقنا جاهز للإجابة على استفساراتك وطلبات عروض الأسعار.',
+cInfo:[['اتصل بنا','٩٦٦٥٠٠٠٠٠٠٠٠+'],['واتساب','٩٦٦٥٠٠٠٠٠٠٠٠+'],['البريد','info@nadalbina.example'],['ساعات العمل','السبت – الخميس، ٨ ص – ١٠ م']],
+cNote:'بيانات التواصل مؤقتة.',
+cType:'نوع الطلب',cTypes:['استفسار عام','طلب عرض سعر لمشروع','خدمة ما بعد البيع'],company:'اسم الشركة (اختياري)',msg:'الرسالة',file:'إرفاق جدول الكميات (اختياري)',send:'إرسال',
+sent:'تم استلام رسالتك، سنعود إليك قريباً. (نموذج — لم تُرسل الرسالة فعلياً)',
+branches:'فروعنا ومعارضنا',br:[['المعرض الرئيسي','المدينة — الحي'],['المستودع','المنطقة الصناعية'],['الفرع الثاني','المدينة — الحي']],
+fAbout:'مورد متكامل للأدوات الصحية ومواد البناء للأفراد والمقاولين والمشاريع.',
+fShop:'المتجر',fHelp:'خدمة العملاء',fHelpL:['الشحن والتوصيل','الإرجاع والاستبدال','الضمان','الأسئلة الشائعة','سياسة الخصوصية'],
+fNews:'اشترك في العروض',fNewsP:'عروض حصرية وتخفيضات المواسم على بريدك.',subscribe:'اشتراك',email:'بريدك الإلكتروني',
+cp:'© ٢٠٢٦ شركة ناد البناء. جميع الحقوق محفوظة.',vatNo:'الرقم الضريبي: ٣٠٠٠٠٠٠٠٠٠٠٠٠٠٣ (مؤقت)',
+new:'جديد',sale:'خصم',notFound:'لا توجد منتجات بهذه المواصفات',reset:'مسح التصفية',subd:'تم الاشتراك (نموذج)'
+},en:{
+home:'Home',shop:'Shop',projects:'Projects',about:'About',contact:'Contact',
+ann:'Delivery across the Kingdom · <b>0% installments</b> with Tabby & Tamara',
+proto:'Prototype for client review — products, prices, projects and figures are placeholders',
+search:'Search faucets, basins, heaters…',
+heroTag:'Your sanitary ware & building supplies partner',
+heroH:'Everything your bathroom and project needs, from one supplier you trust',
+heroP:'Faucets, basins, toilets, water heaters and plumbing supplies from trusted brands, with trade pricing for contractors and fast delivery to site.',
+shopNow:'Shop now',seePj:'See our projects',
+st:[['20+','years in the market'],['350+','projects supplied'],['2,000+','products in stock'],['3','showrooms & warehouses']],
+stNote:'Figures are placeholders for the client to confirm.',
+catsH:'Shop by category',catsP:'Pick a category to start browsing',all:'View all',
+featH:'Best sellers',featP:'Products our customers and contractors keep coming back for',
+whyH:'Why Nad Albina?',
+f:[['Real warranty','Up to 10 years on selected products'],['Certified installers','Installation by certified technicians on request'],['Delivery to site','Fast delivery straight to your project'],['Flexible payments','Split into 4 with Tabby and Tamara']],
+pjH:'Projects we are proud of',pjP:'A selection of projects we supplied',
+b2bH:'Contractor or developer?',b2bP:'Send us your bill of quantities and get a dedicated quote within 24 hours, with a sales engineer following your project from supply to handover.',
+b2bL:['Trade prices and volume discounts','Deliveries scheduled by project phase','Samples and showroom viewing'],quote:'Request a quote',
+brH:'Brands we carry',brP:'Placeholder for the brand logos the company stocks',brand:'Brand logo',
+add:'Add to cart',added:'Added to cart',viewCart:'View cart',sar:'SAR',vatInc:'VAT included',
+filters:'Filters',cat:'Category',finish:'Finish',price:'Price up to',sort:'Sort',
+so:[['pop','Most popular'],['low','Price: low to high'],['high','Price: high to low'],['new','Newest']],
+anyF:'Any',results:'products',allProducts:'All products',
+fin:{chrome:'Chrome',gold:'Brushed gold',black:'Matte black',white:'White'},
+qty:'Quantity',buyNow:'Buy now',instP:'or 4 payments of',instS:'interest-free with Tabby or Tamara',
+pk:['Delivery in 2–5 days','Official warranty','14-day returns'],
+desc:'Description',specs:'Specifications',ship:'Shipping & returns',
+descTx:'A modern design with clean lines, made from quality materials built for daily use and local water conditions. Suits homes, hotels and commercial projects. (placeholder copy)',
+shipTx:'Delivery to all cities in 2–5 working days, free over SAR 500. Unused items in original packaging can be returned within 14 days. (placeholder policy)',
+sp:[['Brand','Placeholder brand'],['Origin','—'],['Material','Brass / ceramic'],['Warranty','5 years'],['Model no.','NAD-']],
+rel:'You may also like',sku:'SKU',inStock:'In stock',
+cartH:'Shopping cart',empty:'Your cart is empty',emptyP:'Browse the shop and add what you need',rm:'Remove',
+summary:'Order summary',sub:'Subtotal',shipL:'Shipping',free:'Free',vat:'Includes 15% VAT',total:'Total',
+coupon:'Discount code',apply:'Apply',checkout:'Checkout',contShop:'Continue shopping',
+coH:'Checkout',s1:'Delivery details',s2:'Payment',s3:'Confirmation',
+fn:'Full name',ph:'Mobile number',city:'City',addr:'Address / district',notes:'Order notes (optional)',
+payH:'Payment method',pays:['mada','Visa / Mastercard','Apple Pay','Tabby','Tamara','Cash on delivery'],
+place:'Place order',protoPay:'Prototype only, no payment is taken.',
+doneH:'Thank you, your order is in',doneP:'Order number',doneP2:'We will contact you to confirm the delivery time.',backHome:'Back to home',
+pjAll:'All',pjT:{res:'Residential',com:'Commercial',hos:'Hospitality',pub:'Public & healthcare'},
+pjNote:'Projects shown are placeholders, to be replaced with the company\'s real projects and photos.',
+client:'Client',year:'Year',scope:'Supply scope',loc:'Location',units:'Size',gallery:'Project photos',photo:'Project photo',usedP:'Products used in this project',
+aboutH:'About us',aboutLead:'Nad Albina Company supplies sanitary ware and building materials to homeowners, contractors and large projects.',
+aboutTx:'The company started with a clear aim: that customers find everything for their bathroom or project in one place, with reliable quality, fair prices and service that continues after the sale. Today we serve homeowners, contractors and developers with a sales team, technicians and stocked warehouses. (placeholder story)',
+vals:[['Quality first','Certified products with a clear warranty.'],['Fair pricing','Real trade prices and volume discounts.'],['Ongoing service','Technical support, spare parts and maintenance.']],
+tlH:'Our journey',tl:[['2005','First showroom opens'],['2012','Main warehouse and project supply begin'],['2019','Second branch and projects team'],['2027','Online store launches']],tlNote:'Placeholder dates.',
+cH:'Contact us',cP:'Our team is ready to answer your questions and quote requests.',
+cInfo:[['Call us','+966 50 000 0000'],['WhatsApp','+966 50 000 0000'],['Email','info@nadalbina.example'],['Opening hours','Sat – Thu, 8 am – 10 pm']],
+cNote:'Contact details are placeholders.',
+cType:'Request type',cTypes:['General enquiry','Project quote request','After-sales service'],company:'Company (optional)',msg:'Message',file:'Attach bill of quantities (optional)',send:'Send',
+sent:'Message received, we will get back to you soon. (Prototype — nothing was sent)',
+branches:'Branches & showrooms',br:[['Main showroom','City — district'],['Warehouse','Industrial area'],['Second branch','City — district']],
+fAbout:'A complete supplier of sanitary ware and building materials for homeowners, contractors and projects.',
+fShop:'Shop',fHelp:'Customer care',fHelpL:['Shipping & delivery','Returns & exchanges','Warranty','FAQ','Privacy policy'],
+fNews:'Get our offers',fNewsP:'Exclusive deals and seasonal sales in your inbox.',subscribe:'Subscribe',email:'Your email',
+cp:'© 2026 Nad Albina Company. All rights reserved.',vatNo:'VAT no.: 300000000000003 (placeholder)',
+new:'New',sale:'Sale',notFound:'No products match these filters',reset:'Clear filters',subd:'Subscribed (prototype)'
+}};
+
+const cats=[
+{id:'faucets',n:['خلاطات','Faucets & mixers'],a:'faucet'},
+{id:'basins',n:['مغاسل','Basins'],a:'basin'},
+{id:'toilets',n:['كراسي حمام','Toilets'],a:'toilet'},
+{id:'showers',n:['دش وملحقاته','Showers'],a:'shower'},
+{id:'heaters',n:['سخانات','Water heaters'],a:'heater'},
+{id:'bathtubs',n:['بانيوهات','Bathtubs'],a:'tub'},
+{id:'sprayers',n:['شطافات','Bidet sprayers'],a:'sprayer'},
+{id:'accessories',n:['إكسسوارات','Accessories'],a:'ring'},
+{id:'plumbing',n:['لوازم سباكة','Plumbing supplies'],a:'pipe'}];
+const MF=['chrome','gold','black'];
+const P=[
+{id:'p1',c:'faucets',n:['خلاط مغسلة أحادي الذراع','Single-lever basin mixer'],p:289,o:349,r:5,f:MF,b:'sale'},
+{id:'p2',c:'faucets',n:['خلاط مغسلة طويل للأحواض العلوية','Tall mixer for vessel basins'],p:459,r:5,f:['gold','chrome','black'],b:'new'},
+{id:'p3',c:'basins',n:['مغسلة رخام بيضاوية فوق الرخامة','Oval marble countertop basin'],p:690,o:820,r:5,f:['white'],b:'sale'},
+{id:'p4',c:'basins',n:['مغسلة معلقة سيراميك ٦٠ سم','Wall-hung ceramic basin 60 cm'],p:420,r:4,f:['white']},
+{id:'p5',c:'toilets',n:['كرسي حمام معلق بدون حافة','Rimless wall-hung toilet'],p:1150,o:1390,r:5,f:['white'],b:'sale'},
+{id:'p6',c:'toilets',n:['كرسي حمام أرضي قطعة واحدة','One-piece floor toilet'],p:880,r:4,f:['white']},
+{id:'p7',c:'showers',n:['طقم دش مطري مخفي ٣٠ سم','Concealed rain shower set 30 cm'],p:1490,r:5,f:['black','chrome','gold'],b:'new'},
+{id:'p8',c:'showers',n:['دش يدوي بثلاث وضعيات','3-function hand shower'],p:145,r:4,f:MF},
+{id:'p9',c:'heaters',n:['سخان مياه عمودي ٨٠ لتر','Vertical water heater 80 L'],p:999,o:1190,r:5,f:['white'],b:'sale'},
+{id:'p10',c:'heaters',n:['سخان فوري كهربائي','Instant electric water heater'],p:520,r:4,f:['white']},
+{id:'p11',c:'bathtubs',n:['بانيو حر أكريليك ١٧٠ سم','Freestanding acrylic bathtub 170 cm'],p:3200,r:5,f:['white'],b:'new'},
+{id:'p12',c:'sprayers',n:['شطاف يدوي مع خرطوم ١٢٠ سم','Bidet sprayer with 120 cm hose'],p:95,o:120,r:4,f:MF,b:'sale'},
+{id:'p13',c:'accessories',n:['حلقة مناشف','Towel ring'],p:85,r:4,f:['gold','chrome','black']},
+{id:'p14',c:'accessories',n:['طقم إكسسوارات حمام ٥ قطع','5-piece bathroom accessory set'],p:390,r:5,f:['black','gold','chrome']},
+{id:'p15',c:'plumbing',n:['كوع PPR قطر ٢٥ مم (١٠ قطع)','PPR elbow 25 mm (pack of 10)'],p:35,r:4,f:['white']},
+{id:'p16',c:'plumbing',n:['محبس زاوية نحاس','Brass angle valve'],p:28,r:4,f:['chrome']}];
+P.forEach(x=>{x.a=cats.find(c=>c.id===x.c).a});
+const PJ=[
+{id:'1',t:'res',n:['مجمع سكني — ١٢٠ وحدة','Residential compound — 120 units'],y:2025,l:['الرياض','Riyadh'],s:['خلاطات، مغاسل، كراسي حمام، سخانات','Mixers, basins, toilets, heaters'],u:['١٢٠ شقة','120 apartments'],v:0},
+{id:'2',t:'hos',n:['فندق ٤ نجوم — ٢٠٠ غرفة','4-star hotel — 200 rooms'],y:2024,l:['جدة','Jeddah'],s:['أطقم دش مخفية، مغاسل رخام، إكسسوارات','Concealed showers, marble basins, accessories'],u:['٢٠٠ غرفة','200 rooms'],v:1},
+{id:'3',t:'com',n:['برج مكاتب تجاري','Commercial office tower'],y:2024,l:['الدمام','Dammam'],s:['دورات مياه عامة، حساسات، لوازم سباكة','Public washrooms, sensor taps, plumbing'],u:['١٨ طابقاً','18 floors'],v:2},
+{id:'4',t:'res',n:['فلل خاصة — حي سكني','Private villas — residential district'],y:2023,l:['الرياض','Riyadh'],s:['تشطيب حمامات كامل باللون الذهبي','Full bathroom fit-out in brushed gold'],u:['١٤ فيلا','14 villas'],v:3}];
+
+/* ---------- state ---------- */
+const S={lang:'ar',cart:{},f:{cats:new Set(),fin:'',max:3500,sort:'pop',q:''},pf:'all',sel:{}};
+try{const s=JSON.parse(localStorage.getItem('nad-cart')||'{}');if(s&&typeof s==='object')S.cart=s;const lg=localStorage.getItem('nad-lang');if(lg==='en')S.lang='en'}catch(e){}
+const save=()=>{try{localStorage.setItem('nad-cart',JSON.stringify(S.cart));localStorage.setItem('nad-lang',S.lang)}catch(e){}};
+const t=k=>L[S.lang][k];
+const N=a=>a[S.lang==='ar'?0:1];
+const num=v=>S.lang==='ar'?v.toLocaleString('ar-SA'):v.toLocaleString('en-US');
+const money=v=>S.lang==='ar'?`${num(v)} ${t('sar')}`:`${t('sar')} ${num(v)}`;
+const $=s=>document.querySelector(s);
+const ic={
+chev:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M15 6l-6 6 6 6"/></svg>',
+chk:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+shield:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+tool:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></svg>',
+truck:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+card:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+phone:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+chat:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+mail:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>',
+clock:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+pin:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+star:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+coins:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M15 11.5c3.3 0 6 1.3 6 3s-2.7 3-6 3-6-1.3-6-3"/></svg>',
+filter:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+cartE:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>'};
+
+/* ---------- photos ---------- */
+const PH={"about": "about.jpg", "basin": "basin.jpg", "faucet-gold": "faucet-gold.jpg", "faucet": "faucet.jpg", "heater": "heater.jpg", "hero": "hero.jpg", "pipe": "pipe.jpg", "project0": "project0.jpg", "project1": "project1.jpg", "project2": "project2.jpg", "project3": "project3.jpg", "ring": "ring.jpg", "shower": "shower.jpg", "sprayer": "sprayer.jpg", "toilet": "toilet.jpg", "tub": "tub.jpg"};
+const LBL={faucet:['صورة خلاط','Faucet photo'],basin:['صورة مغسلة','Basin photo'],toilet:['صورة كرسي حمام','Toilet photo'],shower:['صورة دش','Shower photo'],heater:['صورة سخان','Heater photo'],tub:['صورة بانيو','Bathtub photo'],sprayer:['صورة شطاف','Sprayer photo'],ring:['صورة إكسسوار','Accessory photo'],pipe:['صورة لوازم سباكة','Plumbing photo'],hero:['صورة حمّام عصري','Bathroom photo'],about:['صورة المعرض','Showroom photo']};
+function pic(k,alt){const f=PH[k];if(f)return `<img src="img/${f}" alt="${alt||''}" loading="lazy" decoding="async">`;
+const b=k.split('-')[0];if(PH[b])return `<img src="img/${PH[b]}" alt="${alt||''}" loading="lazy" decoding="async">`;
+return `<div class="phd"><span>${N(LBL[b]||['صورة','Photo'])}</span></div>`}
+const FC={chrome:['#f6f8fa','#a9b1b8','#5d666e'],gold:['#f0d9a6','#c4902f','#8a6420'],black:['#6a6a6a','#2f2f2f','#121212'],white:['#ffffff','#ecebe7','#bdb8ae']};
+function art(k,f){return pic(k+'-'+f)}
+function heroArt(){return pic('hero',S.lang==='ar'?'حمّام عصري':'Modern bathroom')}
+function pjArt(v){return pic('project'+v)}
+
+/* ---------- pieces ---------- */
+const stars=r=>'★'.repeat(r)+'☆'.repeat(5-r);
+const priceH=p=>`<div class="pr"><b>${money(p.p)}</b>${p.o?`<s>${money(p.o)}</s>`:''}</div>`;
+const card=p=>`<article class="pc"><a class="im" href="#product-${p.id}" aria-label="${N(p.n)}">${p.b?`<span class="badge ${p.b==='sale'?'o':''}">${p.b==='sale'?t('sale')+' '+num(Math.round((1-p.p/p.o)*100))+(S.lang==='ar'?'٪':'%'):t('new')}</span>`:''}${art(p.a,p.f[0])}</a><div class="bd"><span class="ct">${N(cats.find(c=>c.id===p.c).n)}</span><h3><a href="#product-${p.id}">${N(p.n)}</a></h3><span class="stars" aria-label="${p.r}/5">${stars(p.r)}</span><div class="ft">${priceH(p)}<button class="add" type="button" data-add="${p.id}" aria-label="${t('add')}">${S.lang==='ar'?'+ أضف':'+ Add'}</button></div></div></article>`;
+const pjCard=x=>`<a class="pj" href="#project-${x.id}"><div class="im">${pjArt(x.v)}</div><div class="bd"><span class="ct note">${t('pjT')[x.t]}</span><h3>${N(x.n)}</h3><div class="mt"><span>${N(x.l)}</span><span>${num(x.y).replace(/[,٬]/g,'')}</span><span>${N(x.u)}</span></div></div></a>`;
+const crumb=a=>`<div class="crumb"><a href="#home">${t('home')}</a>${a.map(([h,x])=>`<span aria-hidden="true">/</span>${h?`<a href="${h}">${x}</a>`:`<span>${x}</span>`}`).join('')}</div>`;
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>`
+<section class="hero"><div class="w"><div><span class="tag">${t('heroTag')}</span><h1>${t('heroH')}</h1><p>${t('heroP')}</p><div class="cta"><a class="btn bo" href="#shop">${t('shopNow')}</a><a class="btn bl" href="#projects">${t('seePj')}</a></div></div><div class="art">${heroArt()}</div></div></section>
+<div class="stats"><div class="w">${t('st').map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}<p class="note">${t('stNote')}</p></div></div>
+<section class="s"><div class="w"><div class="sh"><div><h2>${t('catsH')}</h2><p>${t('catsP')}</p></div><a class="more" href="#shop">${t('all')} ${ic.chev}</a></div>
+<div class="cats">${cats.map(c=>`<a class="cat" href="#shop-${c.id}">${art(c.a,'chrome')}<b>${N(c.n)}</b></a>`).join('')}</div></div></section>
+<section class="s alt"><div class="w"><div class="sh"><div><h2>${t('featH')}</h2><p>${t('featP')}</p></div><a class="more" href="#shop">${t('all')} ${ic.chev}</a></div>
+<div class="grid">${['p2','p3','p5','p7','p9','p12','p14','p1'].map(i=>card(P.find(p=>p.id===i))).join('')}</div></div></section>
+<section class="s"><div class="w"><div class="sh"><h2>${t('whyH')}</h2></div><div class="feats">${t('f').map(([a,b],i)=>`<div class="feat"><span class="ic">${[ic.shield,ic.tool,ic.truck,ic.card][i]}</span><div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div></div></section>
+<section class="s alt"><div class="w"><div class="sh"><div><h2>${t('pjH')}</h2><p>${t('pjP')}</p></div><a class="more" href="#projects">${t('all')} ${ic.chev}</a></div><div class="pjs">${PJ.slice(0,3).map(pjCard).join('')}</div><p class="note" style="margin-top:14px">${t('pjNote')}</p></div></section>
+<section class="s"><div class="w"><div class="band"><div><h2>${t('b2bH')}</h2><p>${t('b2bP')}</p><a class="btn bo" href="#contact" style="margin-top:22px">${t('quote')}</a></div><ul>${t('b2bL').map(x=>`<li>${ic.chk}<span>${x}</span></li>`).join('')}</ul></div></div></section>
+<section class="s" style="padding-top:0"><div class="w"><div class="sh"><div><h2 style="font-size:26px">${t('brH')}</h2><p>${t('brP')}</p></div></div><div class="brands">${Array.from({length:6},()=>`<div class="brand">${t('brand')}</div>`).join('')}</div></div></section>`;
+
+V.shop=(cid)=>{
+if(cid&&cats.some(c=>c.id===cid)){S.f.cats=new Set([cid])}
+const one=S.f.cats.size===1?cats.find(c=>S.f.cats.has(c.id)):null;
+return `<div class="ph"><div class="w">${crumb([['#shop',t('shop')]].concat(one?[[0,N(one.n)]]:[]))}<h1>${one?N(one.n):t('allProducts')}</h1></div></div>
+<div class="w shop"><aside class="side" id="side">
+<div class="fg"><h4>${t('cat')}</h4>${cats.map(c=>`<label><input type="checkbox" data-fc="${c.id}" ${S.f.cats.has(c.id)?'checked':''}>${N(c.n)}</label>`).join('')}</div>
+<div class="fg"><h4>${t('finish')}</h4><label><input type="radio" name="fin" data-ff="" ${!S.f.fin?'checked':''}>${t('anyF')}</label>${['chrome','gold','black','white'].map(f=>`<label><input type="radio" name="fin" data-ff="${f}" ${S.f.fin===f?'checked':''}><span style="width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,${FC[f][2]},${FC[f][0]},${FC[f][1]});border:1px solid var(--line)"></span>${t('fin')[f]}</label>`).join('')}</div>
+<div class="fg"><h4>${t('price')}: <span id="pmax">${money(S.f.max)}</span></h4><input type="range" id="prange" min="50" max="3500" step="50" value="${S.f.max}" aria-label="${t('price')}"></div>
+</aside><div><div class="bar"><span class="note" id="rc"></span><div style="display:flex;gap:8px"><button class="btn bl sm ftog" type="button" id="ftog">${ic.filter} ${t('filters')}</button><select id="sort" aria-label="${t('sort')}">${t('so').map(([v,x])=>`<option value="${v}" ${S.f.sort===v?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="grid" id="pg"></div></div></div>`};
+function drawGrid(){const g=$('#pg');if(!g)return;const f=S.f,q=f.q.trim().toLowerCase();
+let r=P.filter(p=>(!f.cats.size||f.cats.has(p.c))&&(!f.fin||p.f.includes(f.fin))&&p.p<=f.max&&(!q||p.n.join(' ').toLowerCase().includes(q)||cats.find(c=>c.id===p.c).n.join(' ').toLowerCase().includes(q)));
+if(f.sort==='low')r.sort((a,b)=>a.p-b.p);if(f.sort==='high')r.sort((a,b)=>b.p-a.p);if(f.sort==='new')r.sort((a,b)=>(b.b==='new')-(a.b==='new'));if(f.sort==='pop')r.sort((a,b)=>b.r-a.r);
+g.innerHTML=r.length?r.map(p=>card(f.fin?{...p,f:[f.fin]}:p)).join(''):`<div class="empty" style="grid-column:1/-1"><p>${t('notFound')}</p><button class="btn bl sm" type="button" id="reset">${t('reset')}</button></div>`;
+$('#rc').textContent=`${num(r.length)} ${t('results')}`}
+
+V.product=(id)=>{const p=P.find(x=>x.id===id)||P[0];const c=cats.find(x=>x.id===p.c);const fin=S.sel[p.id]||p.f[0];
+const rel=P.filter(x=>x.c===p.c&&x.id!==p.id).concat(P.filter(x=>x.c!==p.c)).slice(0,4);
+return `<div class="w">${'<div style="padding-top:22px">'+crumb([['#shop',t('shop')],['#shop-'+c.id,N(c.n)],[0,N(p.n)]])+'</div>'}
+<div class="pd"><div class="gal"><div class="main" id="gmain">${art(p.a,fin)}</div>${p.f.length>1?`<div class="thumbs">${p.f.map(f=>`<button type="button" class="${f===fin?'on':''}" data-th="${f}" data-pid="${p.id}" aria-label="${t('fin')[f]}">${art(p.a,f)}</button>`).join('')}</div>`:''}</div>
+<div><span class="ct note">${N(c.n)}</span><h1>${N(p.n)}</h1><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="stars">${stars(p.r)}</span><span class="note">${t('sku')}: NAD-${p.id.slice(1).padStart(4,'0')}</span><span class="note" style="color:var(--goldt)">● ${t('inStock')}</span></div>
+<div style="margin-top:16px">${priceH(p)}<span class="vat">${t('vatInc')}</span></div>
+<div class="inst">${t('instP')} <b>${money(Math.ceil(p.p/4))}</b> ${t('instS')}</div>
+${p.f.length>1?`<div class="opt"><h4>${t('finish')}: <span id="finL">${t('fin')[fin]}</span></h4><div class="sw">${p.f.map(f=>`<button type="button" class="${f===fin?'on':''}" data-fin="${f}" data-pid="${p.id}" aria-label="${t('fin')[f]}" style="background:linear-gradient(90deg,${FC[f][2]},${FC[f][0]},${FC[f][1]})"></button>`).join('')}</div></div>`:''}
+<div class="opt"><h4>${t('qty')}</h4><div class="buy"><div class="qty"><button type="button" data-pq="-1" aria-label="-">−</button><span id="pq">1</span><button type="button" data-pq="1" aria-label="+">+</button></div><button class="btn bg" type="button" data-addq="${p.id}">${t('add')}</button><button class="btn bl" type="button" data-buy="${p.id}">${t('buyNow')}</button></div></div>
+<div class="perks">${t('pk').map((x,i)=>`<div>${[ic.truck,ic.shield,ic.clock][i]}<span>${x}</span></div>`).join('')}</div>
+<div style="margin-top:28px"><div class="tabs" role="tablist">${['desc','specs','ship'].map((k,i)=>`<button type="button" role="tab" class="${i?'':'on'}" data-tab="${k}">${t(k)}</button>`).join('')}</div>
+<div data-pane="desc"><p style="margin:0;color:var(--mut)">${t('descTx')}</p></div>
+<div data-pane="specs" hidden><table>${t('sp').map(([a,b],i)=>`<tr><th>${a}</th><td>${i===4?b+p.id.slice(1).padStart(4,'0'):b}</td></tr>`).join('')}<tr><th>${t('finish')}</th><td>${p.f.map(f=>t('fin')[f]).join('، ')}</td></tr></table></div>
+<div data-pane="ship" hidden><p style="margin:0;color:var(--mut)">${t('shipTx')}</p></div></div>
+</div></div>
+<section style="padding-bottom:70px"><div class="sh"><h2 style="font-size:28px">${t('rel')}</h2></div><div class="grid">${rel.map(card).join('')}</div></section></div>`};
+
+const lines=()=>Object.entries(S.cart).map(([k,q])=>{const [id,f]=k.split(':');const p=P.find(x=>x.id===id);return p?{k,p,f,q}:null}).filter(Boolean);
+const totals=()=>{const sub=lines().reduce((s,l)=>s+l.p.p*l.q,0);const ship=sub===0||sub>=500?0:35;return {sub,ship,tot:sub+ship,vat:Math.round((sub+ship)*15/115)}};
+const sumBox=(btn)=>{const x=totals();return `<div class="sum"><h3>${t('summary')}</h3><div class="ln"><span>${t('sub')}</span><span>${money(x.sub)}</span></div><div class="ln"><span>${t('shipL')}</span><span>${x.ship?money(x.ship):t('free')}</span></div><div class="ln tot"><span>${t('total')}</span><span>${money(x.tot)}</span></div><div class="ln note"><span>${t('vat')}</span><span>${money(x.vat)}</span></div>${btn}</div>`};
+V.cart=()=>{const ls=lines();
+if(!ls.length)return `<div class="ph"><div class="w">${crumb([[0,t('cartH')]])}<h1>${t('cartH')}</h1></div></div><div class="w empty">${ic.cartE}<h2 style="font-size:26px;margin-top:10px">${t('empty')}</h2><p class="note">${t('emptyP')}</p><a class="btn bg" href="#shop">${t('shopNow')}</a></div>`;
+return `<div class="ph"><div class="w">${crumb([[0,t('cartH')]])}<h1>${t('cartH')}</h1></div></div><div class="w cartw"><div>${ls.map(l=>`<div class="ci"><a class="im" href="#product-${l.p.id}">${art(l.p.a,l.f)}</a><div><h3><a href="#product-${l.p.id}">${N(l.p.n)}</a></h3><span class="note">${t('fin')[l.f]||''} · ${money(l.p.p)}</span></div><div class="r"><div class="qty"><button type="button" data-cq="${l.k}" data-d="-1" aria-label="-">−</button><span>${num(l.q)}</span><button type="button" data-cq="${l.k}" data-d="1" aria-label="+">+</button></div><b>${money(l.p.p*l.q)}</b><button class="rm" type="button" data-rm="${l.k}">${t('rm')}</button></div></div>`).join('')}<a class="more" href="#shop" style="margin-top:12px">${t('contShop')}</a></div>
+${sumBox(`<div class="coupon"><input class="tx" placeholder="${t('coupon')}" aria-label="${t('coupon')}"><button class="btn bl sm" type="button">${t('apply')}</button></div><a class="btn bg" href="#checkout" style="width:100%">${t('checkout')}</a><p class="note" style="text-align:center;margin:12px 0 0">${t('pays').slice(0,5).join(' · ')}</p>`)}</div>`};
+
+V.checkout=()=>{if(!lines().length)return V.cart();
+return `<div class="ph"><div class="w">${crumb([['#cart',t('cartH')],[0,t('coH')]])}<h1>${t('coH')}</h1></div></div><div class="w cartw"><form class="box" id="coForm"><div class="steps"><span class="on"><i>١</i>${t('s1')}</span><span class="on"><i>٢</i>${t('s2')}</span><span><i>٣</i>${t('s3')}</span></div>
+<div class="form"><label>${t('fn')}<input class="tx" required autocomplete="name"></label><label>${t('ph')}<input class="tx" type="tel" required autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr"></label><label>${t('city')}<select class="tx">${(S.lang==='ar'?['الرياض','جدة','الدمام','القصيم','حائل','مكة المكرمة','المدينة المنورة']:['Riyadh','Jeddah','Dammam','Qassim','Hail','Makkah','Madinah']).map(c=>`<option>${c}</option>`).join('')}</select></label><label>${t('addr')}<input class="tx" required autocomplete="street-address"></label><label class="full">${t('notes')}<textarea class="tx"></textarea></label></div>
+<h3 style="font-size:18px;font-weight:600;margin:26px 0 12px">${t('payH')}</h3><div class="pay">${t('pays').map((x,i)=>`<label><input type="radio" name="pay" ${i?'':'checked'}>${x}</label>`).join('')}</div>
+<button class="btn bg" type="submit" style="width:100%;margin-top:22px">${t('place')} — ${money(totals().tot)}</button><p class="note" style="text-align:center">${t('protoPay')}</p></form>
+${sumBox(lines().map(l=>`<div class="ln note"><span>${N(l.p.n)} × ${num(l.q)}</span><span>${money(l.p.p*l.q)}</span></div>`).join(''))}</div>`};
+
+V.done=()=>`<div class="w empty"><span style="display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--g);color:var(--gl)">${ic.chk}</span><h1 style="font-size:34px;margin:22px 0 10px">${t('doneH')}</h1><p>${t('doneP')}: <b>#NAD-${num(Math.floor(10000+Math.random()*89999)).replace(/[,٬]/g,'')}</b></p><p class="note">${t('doneP2')}</p><a class="btn bg" href="#home">${t('backHome')}</a></div>`;
+
+V.projects=()=>`<div class="ph"><div class="w">${crumb([[0,t('projects')]])}<h1>${t('pjH')}</h1><p class="note" style="margin:10px 0 0">${t('pjP')}</p></div></div><section class="s" style="padding-top:34px"><div class="w"><div class="chips">${['all','res','com','hos'].map(k=>`<button type="button" class="chip ${S.pf===k?'on':''}" data-pf="${k}">${k==='all'?t('pjAll'):t('pjT')[k]}</button>`).join('')}</div><div class="pjs">${PJ.filter(x=>S.pf==='all'||x.t===S.pf).map(pjCard).join('')}</div><p class="note" style="margin-top:18px">${t('pjNote')}</p></div></section>`;
+
+V.project=(id)=>{const x=PJ.find(p=>p.id===id)||PJ[0];const used=P.filter((p,i)=>(i+x.v)%3===0).slice(0,4);
+return `<div class="w" style="padding-top:22px">${crumb([['#projects',t('projects')],[0,N(x.n)]])}</div>
+<div class="w"><div style="border-radius:24px;overflow:hidden;aspect-ratio:21/9;margin-top:8px">${pjArt(x.v)}</div>
+<div class="two" style="align-items:start;padding:34px 0"><div><span class="note">${t('pjT')[x.t]}</span><h1 style="font-size:clamp(28px,3.4vw,42px);font-weight:600;margin:6px 0 14px">${N(x.n)}</h1><p style="color:var(--mut);margin:0">${S.lang==='ar'?'قامت ناد البناء بتوريد كامل الأدوات الصحية للمشروع وفق جدول زمني على مراحل، مع معاينة العينات واعتمادها من الاستشاري قبل التوريد. (وصف توضيحي)':'Nad Albina supplied all sanitary ware for the project on a phased schedule, with samples reviewed and approved by the consultant before delivery. (placeholder copy)'}</p></div>
+<table><tr><th>${t('loc')}</th><td>${N(x.l)}</td></tr><tr><th>${t('year')}</th><td>${num(x.y).replace(/[,٬]/g,'')}</td></tr><tr><th>${t('units')}</th><td>${N(x.u)}</td></tr><tr><th>${t('scope')}</th><td>${N(x.s)}</td></tr><tr><th>${t('client')}</th><td>—</td></tr></table></div>
+<h2 style="font-size:24px;font-weight:600;margin-bottom:14px">${t('gallery')}</h2><div class="pjs" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${[1,2,3,4].map(i=>`<div style="aspect-ratio:4/3;border-radius:16px;background:var(--sf);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mut);font-size:14px">${t('photo')} ${num(i)}</div>`).join('')}</div>
+<section style="padding:44px 0 70px"><div class="sh"><h2 style="font-size:24px">${t('usedP')}</h2></div><div class="grid">${used.map(card).join('')}</div></section></div>`};
+
+V.about=()=>`<div class="ph"><div class="w">${crumb([[0,t('about')]])}<h1>${t('aboutH')}</h1></div></div>
+<section class="s"><div class="w two"><div><p style="font-size:22px;font-weight:500;line-height:1.5;margin:0 0 18px">${t('aboutLead')}</p><p style="color:var(--mut);margin:0">${t('aboutTx')}</p><div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap"><a class="btn bg" href="#shop">${t('shopNow')}</a><a class="btn bl" href="#contact">${t('contact')}</a></div></div><div class="abim">${pic('about',t('aboutH'))}</div></div></section>
+<section class="s alt"><div class="w"><div class="vals">${t('vals').map(([a,b],i)=>`<div class="val"><span class="ic">${[ic.star,ic.coins,ic.tool][i]}</span><b>${a}</b><p>${b}</p></div>`).join('')}</div></div></section>
+<section class="s"><div class="w two" style="align-items:start"><div><h2 style="font-size:34px;font-weight:600">${t('tlH')}</h2><p class="note">${t('tlNote')}</p></div><div class="tl">${t('tl').map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></div></section>
+<div class="stats"><div class="w">${t('st').map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}<p class="note">${t('stNote')}</p></div></div>`;
+
+V.contact=()=>`<div class="ph"><div class="w">${crumb([[0,t('contact')]])}<h1>${t('cH')}</h1><p class="note" style="margin:10px 0 0">${t('cP')}</p></div></div>
+<section class="s" style="padding-top:40px"><div class="w two" style="align-items:start"><form class="box" id="cForm"><div class="form">
+<label class="full">${t('cType')}<select class="tx">${t('cTypes').map(x=>`<option>${x}</option>`).join('')}</select></label>
+<label>${t('fn')}<input class="tx" required autocomplete="name"></label><label>${t('ph')}<input class="tx" type="tel" required dir="ltr" autocomplete="tel"></label>
+<label class="full">${t('company')}<input class="tx" autocomplete="organization"></label><label class="full">${t('msg')}<textarea class="tx" required></textarea></label>
+<label class="full">${t('file')}<input class="tx" type="file"></label></div><button class="btn bg" type="submit" style="margin-top:18px;width:100%">${t('send')}</button><div class="ok" id="cOk">${t('sent')}</div></form>
+<div><div class="cinfo">${t('cInfo').map(([a,b],i)=>`<div><span class="ic">${[ic.phone,ic.chat,ic.mail,ic.clock][i]}</span><span><small>${a}</small><b dir="${i<3?'ltr':'auto'}" style="font-weight:500">${b}</b></span></div>`).join('')}</div><p class="note">${t('cNote')}</p>
+<h3 style="font-size:20px;font-weight:600;margin:26px 0 12px">${t('branches')}</h3><div class="cinfo">${t('br').map(([a,b])=>`<div><span class="ic">${ic.pin}</span><span><b style="font-weight:500">${a}</b><small>${b}</small></span></div>`).join('')}</div>
+<div class="map"><svg viewBox="0 0 600 280" role="img" aria-label="خريطة"><rect width="600" height="280" fill="#e6ecdf"/><path d="M0 200 L600 120" stroke="#fff" stroke-width="18"/><path d="M180 0 L260 280" stroke="#fff" stroke-width="14"/><path d="M420 0 L380 280" stroke="#fff" stroke-width="10"/><path d="M0 70 L600 40" stroke="#fff" stroke-width="8"/><rect x="40" y="90" width="110" height="70" fill="#d3dccb"/><rect x="300" y="170" width="70" height="90" fill="#d3dccb"/><rect x="450" y="60" width="120" height="60" fill="#cfe0c4"/><g transform="translate(300 120)"><path d="M0 0c-14-18-22-28-22-40a22 22 0 0 1 44 0c0 12-8 22-22 40z" fill="#0B3D20"/><circle cy="-40" r="8" fill="#d9a54a"/></g></svg></div></div></div></section>`;
+
+/* ---------- chrome ---------- */
+function shell(){const r=document.documentElement;r.lang=S.lang;r.dir=S.lang==='ar'?'rtl':'ltr';
+$('#annTx').innerHTML=t('ann');$('#protoNote').textContent=t('proto');$('#langBtn').textContent=S.lang==='ar'?'English':'العربية';
+$('#q').placeholder=t('search');$('#q').setAttribute('aria-label',t('search'));
+$('#nav').innerHTML=['home','shop','projects','about','contact'].map(k=>`<a href="#${k}" data-nv="${k}">${t(k)}</a>`).join('');
+$('#fcols').innerHTML=`<div><img src="logo-dark.webp" alt="${S.lang==='ar'?'شركة ناد البناء':'Nad Albina Company'}"><p style="max-width:340px;margin:14px 0 0">${t('fAbout')}</p></div>
+<div><h4>${t('fShop')}</h4><ul>${cats.slice(0,6).map(c=>`<li><a href="#shop-${c.id}">${N(c.n)}</a></li>`).join('')}</ul></div>
+<div><h4>${t('fHelp')}</h4><ul>${t('fHelpL').map(x=>`<li><a href="#contact">${x}</a></li>`).join('')}</ul></div>
+<div><h4>${t('fNews')}</h4><p style="margin:0">${t('fNewsP')}</p><form class="nl" id="nl"><input type="email" required placeholder="${t('email')}" aria-label="${t('email')}"><button class="btn bo sm" type="submit">${t('subscribe')}</button></form></div>`;
+$('#fcp').textContent=t('cp');$('#fvat').textContent=t('vatNo');count()}
+function count(){const n=Object.values(S.cart).reduce((a,b)=>a+b,0);$('#cc').textContent=num(n)}
+let pq=1;LBL.project=['صورة المشروع','Project photo'];
+function route(){const h=(location.hash.slice(1)||'home');const i=h.indexOf('-');const v=i<0?h:h.slice(0,i),a=i<0?'':h.slice(i+1);
+const fn=V[v]||V.home;if(v==='shop'&&!a&&!route.keep){S.f.cats=new Set();S.f.q='';$('#q').value=''}route.keep=false;
+pq=1;$('#app').innerHTML=fn(a);drawGrid();
+document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.nv===(v==='product'?'shop':v==='project'?'projects':v)));
+$('#nav').classList.remove('open');window.scrollTo(0,0)}
+function toast(){const e=$('#toast');e.innerHTML=`${ic.chk}<span>${t('added')}</span><a href="#cart">${t('viewCart')}</a>`;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function addC(id,f,q){const k=id+':'+f;S.cart[k]=(S.cart[k]||0)+q;save();count();toast()}
+
+document.addEventListener('click',e=>{const T=e.target.closest('button,a');if(!T)return;const d=T.dataset;
+if(d.add){const p=P.find(x=>x.id===d.add);addC(p.id,S.f.fin&&p.f.includes(S.f.fin)?S.f.fin:p.f[0],1)}
+else if(d.addq||d.buy){const id=d.addq||d.buy,p=P.find(x=>x.id===id);addC(id,S.sel[id]||p.f[0],pq);if(d.buy)location.hash='checkout'}
+else if(d.pq){pq=Math.max(1,pq+ +d.pq);$('#pq').textContent=num(pq)}
+else if(d.fin||d.th){S.sel[d.pid]=d.fin||d.th;const y=scrollY,q0=pq;route();pq=q0;$('#pq').textContent=num(pq);scrollTo(0,y)}
+
+else if(d.tab){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b===T));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==d.tab)}
+else if(d.cq){S.cart[d.cq]=Math.max(0,(S.cart[d.cq]||0)+ +d.d);if(!S.cart[d.cq])delete S.cart[d.cq];save();count();route()}
+else if(d.rm){delete S.cart[d.rm];save();count();route()}
+else if(d.pf){S.pf=d.pf;route()}
+else if(T.id==='ftog'){$('#side').classList.toggle('open')}
+else if(T.id==='reset'){S.f={cats:new Set(),fin:'',max:3500,sort:S.f.sort,q:''};$('#q').value='';route.keep=true;route()}
+else if(T.id==='menuBtn'){$('#nav').classList.toggle('open')}
+else if(T.id==='langBtn'){S.lang=S.lang==='ar'?'en':'ar';save();shell();route.keep=true;route()}
+});
+document.addEventListener('change',e=>{const x=e.target;
+if(x.dataset.fc!==undefined){x.checked?S.f.cats.add(x.dataset.fc):S.f.cats.delete(x.dataset.fc);drawGrid()}
+if(x.dataset.ff!==undefined){S.f.fin=x.dataset.ff;drawGrid()}
+if(x.id==='sort'){S.f.sort=x.value;drawGrid()}});
+document.addEventListener('input',e=>{if(e.target.id==='prange'){S.f.max=+e.target.value;$('#pmax').textContent=money(S.f.max);drawGrid()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+if(f.id==='coForm'){S.cart={};save();count();location.hash='done'}
+if(f.id==='cForm'){$('#cOk').classList.add('on');f.querySelector('button[type=submit]').disabled=true}
+if(f.id==='nl'){f.innerHTML=`<span style="color:var(--gl)">${t('subd')}</span>`}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){S.f.q=e.target.value;S.f.cats=new Set();route.keep=true;if(location.hash==='#shop')route();else location.hash='shop'}});
+window.addEventListener('hashchange',route);
+shell();route();
+}
+</script>
+</body>
+</html>
